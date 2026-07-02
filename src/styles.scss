@@ -1,0 +1,312 @@
+// ============================================================
+//  styles.scss  –  Application styles
+// ============================================================
+
+// ---- reset & base (provided) ----
+
+:root {
+  --bg-primary: #f3f4f6;
+  --bg-card: #ffffff;
+  --text-main: #020202;
+  --text-muted: #000000;
+  --primary: #46a1af;
+  --primary-hover: #00c8d6;
+  --danger: #ff453a;
+  --danger-hover: #d92d20;
+  --border-color: #84878a;
+  --font-sans:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --radius: 8px;
+  --transition: all 0.2s ease-in-out;
+}
+
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  line-height: 1.5;
+  padding: 2rem 1rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: var(--bg-card);
+  padding: 2.5rem 2rem;
+  border-radius: var(--radius);
+  box-shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.1),
+    0 1px 2px -1px rgba(0, 0, 0, 0.1);
+}
+
+h1,
+h2 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0;
+}
+
+#search {
+  width: 100%;
+  max-width: 117px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+h1 {
+  font-size: 30px;
+  margin-bottom: 6px;
+}
+
+h2 {
+  font-size: 15px;
+  margin-top: 30px;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+#song-list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+#song-list li {
+  color: var(--bg-card);
+  background-color: var(--primary);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  margin-bottom: 10px;
+  transition: var(--transition);
+}
+
+.song-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+}
+
+.song-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.song-actions button {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.song-actions button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.08);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.song-actions button:hover::after {
+  opacity: 1;
+}
+
+.song-actions button::active {
+  opacity: 0.85;
+}
+
+.position {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+}
+
+#btn-show-add {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  margin-top: 15px;
+  padding: 7px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background-color: var(--primary);
+  color: var(--bg-card);
+  cursor: pointer;
+}
+
+#btn-show-add::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.15);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+#btn-show-add:hover:after {
+  opacity: 1;
+}
+
+#btn-show-add::active {
+  opacity: 0.85;
+}
+
+.form-container {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 15px;
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border-radius: var(--radius);
+}
+
+.form-container input {
+  width: 100%;
+  max-width: 320px;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 15px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.form-row,
+.form-edit {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.form-row button,
+.form-edit button {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  padding: 7px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background-color: var(--primary);
+  color: var(--bg-card);
+  cursor: pointer;
+}
+
+.form-row button::after,
+.form-edit button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.15);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.form-row button:hover::after,
+.form-edit button:hover::after {
+  opacity: 1;
+}
+
+.form-row button:active,
+.form-edit button:active {
+  opacity: 0.85;
+}
+
+// =====================  EXERCISE 8  =================================
+//  Style the application! Below are suggestions – feel free to
+//  experiment and make it your own.
+//
+//  8a) Style <main>:
+//      - white background, rounded corners, subtle box-shadow
+//      - padding and a max-width (e.g. 600px)
+//
+//  8b) Style headings (h1, h2) and the subtitle paragraph (.subtitle)
+//
+//  8c) Style the song list (#song-list):
+//      - Remove default list bullets (list-style: none)
+//      - Each <li> should be a flex row with items centered
+//      - Add a bottom border between items
+//
+//  8d) Style buttons:
+//      - Base style: padding, border-radius, cursor pointer
+//      - .btn-edit: blue tones
+//      - .btn-delete: red tones
+//
+//  8e) Style input fields:
+//      - Padding, border, border-radius
+//      - A focus outline color
+//
+//  8f) Style #add-form and #edit-form:
+//      - Both hidden by default (display: none)
+//      - Use flex-direction: column and gap for spacing
+//      - Give each a distinct background color and border
+//
+//  Hint: SCSS lets you nest selectors!
+//    #song-list {
+//      li {
+//        // styles for li inside #song-list
+//      }
+//    }
+// ====================================================================
